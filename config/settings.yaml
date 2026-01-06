@@ -1,0 +1,32 @@
+# AutoBuild Configuration
+# Real-time AI Avatar System
+
+camera:
+  device_id: 0
+  resolution: [1280, 720]
+  fps: 30
+
+rendering:
+  backend: pytorch  # pytorch, tensorrt, onnx
+  target_fps: 30
+  max_latency_ms: 100.0
+  output_size: [1280, 720]
+
+avatar:
+  default_avatar: null  # Path to default avatar image
+  style: realistic  # realistic, artistic, cartoon, anime
+  generator_backend: stylegan3  # stylegan3, stable_diffusion, preset
+
+transfer:
+  backend: live_portrait  # live_portrait, fomm
+  smooth_factor: 0.3  # Expression smoothing (0-1)
+
+virtual_camera:
+  enabled: true
+  backend: pyvirtualcam  # pyvirtualcam, v4l2loopback
+  device: null  # Auto-detect if null
+
+paths:
+  models_dir: ~/.autobuild/models
+  avatars_dir: ~/.autobuild/avatars
+  cache_dir: ~/.autobuild/cache
