@@ -421,5 +421,31 @@ def benchmark():
     console.print(f"  Maximum theoretical FPS: {1000/total_latency:.1f}")
 
 
+@main.command()
+@click.option("--host", default="0.0.0.0", help="Host to bind to")
+@click.option("--port", "-p", type=int, default=8000, help="Port to run on")
+@click.option("--dev/--no-dev", default=False, help="Run in development mode")
+def dashboard(host: str, port: int, dev: bool):
+    """Launch the web dashboard UI."""
+    console.print(Panel.fit(
+        "[bold blue]AutoBuild Dashboard[/bold blue]\n"
+        f"Running on http://{host}:{port}",
+        subtitle="Press Ctrl+C to stop"
+    ))
+
+    if dev:
+        console.print("[yellow]Development mode: Run 'npm run dev' in dashboard/ for hot reload[/yellow]")
+
+    try:
+        import uvicorn
+        from autobuild.api import app
+
+        uvicorn.run(app, host=host, port=port, log_level="info")
+    except ImportError:
+        console.print("[red]Error: uvicorn not installed. Run: pip install uvicorn[/red]")
+    except Exception as e:
+        console.print(f"[red]Error starting dashboard: {e}[/red]")
+
+
 if __name__ == "__main__":
     main()
